@@ -6,7 +6,8 @@
 > Mỗi thành viên **chỉ cần viết các file hàm `.m`** được giao, đúng tên file và đúng cú pháp hàm ở mục 4.
 > Không ai cần mở hay sửa file `.mlapp`. Vì vậy các phần không ảnh hưởng tới nhau.
 
-Yêu cầu: MATLAB **R2026a** (file `.mlapp` được lưu bằng R2026a).
+- Môn học: Phương pháp tính – Giảng viên hướng dẫn: **Thầy Huỳnh Quốc Thịnh**
+- Yêu cầu: MATLAB **R2026a** (file `.mlapp` được lưu bằng R2026a). Khi nộp bài, kèm thêm bản `.m` để chạy được trên MATLAB cũ hơn (xem mục 7).
 
 ---
 
@@ -34,14 +35,35 @@ Yêu cầu: MATLAB **R2026a** (file `.mlapp` được lưu bằng R2026a).
 
 ## 2. Phân công
 
-| Thành viên | Phụ trách | Branch | File `.m` phải viết |
-|---|---|---|---|
-| **Bằng** | Giao diện (`.mlapp`), Tab Nghiệm, Tab Giới thiệu, quản lý GitHub | `main` | `chuoi2ham.m`, `chuoi2vec.m`, `chiadoi.m`, `lap_don.m`, `newton_raphson.m`, `test_cac_phuong_phap.m` |
-| **Duy** | Tab Nội suy, Tab Đạo hàm | `duy` | `noisuy_newton.m`, `noisuy_lagrange.m`, `dathuc2str.m`, `daoham_xapxi.m` |
-| **Đạt** | Tab Hồi quy | `dat` | `hoiquy_tuyentinh.m`, `hoiquy_mu.m`, `hoiquy_mu_e.m`, `hoiquy_logarit.m`, `heso_xacdinh.m` |
-| **Toàn** | Tab Tích phân | `toan` | `tichphan_hinhthang.m`, `simpson13.m`, `simpson38.m` |
+| Thành viên | Phụ trách | Branch | File `.m` phải viết | File test |
+|---|---|---|---|---|
+| **Bằng** (nhóm trưởng) | Giao diện (`.mlapp`), Tab Nghiệm, Tab Giới thiệu, hàm dùng chung, quản lý GitHub, tổng hợp báo cáo | `bang` | `chuoi2ham.m`, `chuoi2vec.m`, `chiadoi.m`, `lap_don.m`, `newton_raphson.m` | `test_nghiem.m` |
+| **Duy** | Tab Nội suy | `duy` | `noisuy_newton.m`, `noisuy_lagrange.m`, `dathuc2str.m` | `test_noisuy.m` |
+| **Đạt** | Tab Hồi quy | `dat` | `hoiquy_tuyentinh.m`, `hoiquy_mu.m`, `hoiquy_mu_e.m`, `hoiquy_logarit.m`, `heso_xacdinh.m` | `test_hoiquy.m` |
+| **Toàn** | Tab Đạo hàm, Tab Tích phân | `toan` | `daoham_xapxi.m`, `tichphan_hinhthang.m`, `simpson13.m`, `simpson38.m` | `test_daoham_tichphan.m` |
 
 Tất cả file `.m` đặt ở **thư mục gốc** của repo (cùng chỗ với `UngDungPPT.mlapp`) để app gọi được.
+
+**File test:** là script (không phải hàm). Script gọi các hàm của mình với ví dụ **có đáp án biết trước**, in ra kết quả, đáp án và sai số. Kết quả này dùng luôn cho phần "minh họa kết quả, chỉ ra test" trong báo cáo. Ví dụ:
+
+```matlab
+% test_noisuy.m
+x = [1 2 3]; y = [1 4 9];               % y = x^2
+[P, fq] = noisuy_lagrange(x, y, 2.5);
+fprintf('Lagrange: P(2.5) = %.6f | dap an = 6.25 | sai so = %.2e\n', fq, abs(fq - 6.25));
+```
+
+### Đối chiếu với tiêu chí chấm ứng dụng (70%)
+
+| TT | Tiêu chí | Người làm |
+|---|---|---|
+| 1–6 | Giao diện 6 tab | Bằng (đã xong) |
+| 7–10 | Chia đôi, Lặp, Newton, vẽ hàm số | Bằng |
+| 11–14 | Đa thức nội suy Newton, Lagrange + dự đoán giá trị | Duy |
+| 15–17 | Hồi quy tuyến tính, hàm mũ, mũ e (+ logarit làm thêm) | Đạt |
+| 18–20 | Đạo hàm từ x, y; từ hàm số; đổi tiến / lùi / trung tâm | Toàn |
+| 21–24 | Hình thang từ x, y và từ hàm số; Simpson 1/3; Simpson 3/8 | Toàn |
+| 25 | Mỗi phương pháp một hàm riêng | Cả nhóm (mỗi phương pháp = 1 file `.m`) |
 
 ### Cấu trúc thư mục
 
@@ -52,10 +74,10 @@ DoAnPhuongPhapTinh/
 ├── docs/images/              # Ảnh chụp giao diện
 ├── callbacks/                # (tuỳ chọn) đề xuất sửa callback, xem mục 5.4
 │   └── <Ten>_callbacks.m
-├── chuoi2ham.m  chuoi2vec.m  chiadoi.m  lap_don.m  newton_raphson.m  test_cac_phuong_phap.m   # Bằng
-├── noisuy_newton.m  noisuy_lagrange.m  dathuc2str.m  daoham_xapxi.m                          # Duy
-├── hoiquy_tuyentinh.m  hoiquy_mu.m  hoiquy_mu_e.m  hoiquy_logarit.m  heso_xacdinh.m          # Đạt
-└── tichphan_hinhthang.m  simpson13.m  simpson38.m                                            # Toàn
+├── chuoi2ham.m  chuoi2vec.m  chiadoi.m  lap_don.m  newton_raphson.m  test_nghiem.m                     # Bằng
+├── noisuy_newton.m  noisuy_lagrange.m  dathuc2str.m  test_noisuy.m                                    # Duy
+├── hoiquy_tuyentinh.m  hoiquy_mu.m  hoiquy_mu_e.m  hoiquy_logarit.m  heso_xacdinh.m  test_hoiquy.m    # Đạt
+└── daoham_xapxi.m  tichphan_hinhthang.m  simpson13.m  simpson38.m  test_daoham_tichphan.m             # Toàn
 ```
 
 ---
@@ -128,7 +150,7 @@ Cú pháp: `TenTab_NoiDung` + **hậu tố loại component**.
 | Kết quả dự đoán | `HoiQuy_DuDoanEdit` | chỉ đọc |
 | Đồ thị | `HoiQuy_Axes` | |
 
-#### Tab Đạo hàm (`TabDaoHam`) – Duy
+#### Tab Đạo hàm (`TabDaoHam`) – Toàn
 
 | Component | Tên | Ghi chú |
 |---|---|---|
@@ -182,18 +204,16 @@ Quy ước chung: `x`, `y` là **vector hàng**; `f`, `g` là **function handle 
 | `[x, n] = chiadoi(f, a, b, tol)` | Phương pháp chia đôi trên `[a, b]`. `x`: nghiệm, `n`: số lần lặp. |
 | `[x, n] = lap_don(f, g, x0, tol)` | Phương pháp lặp đơn. `g` có thể là `[]` (app đang truyền `[]`); khi đó hàm tự tạo hàm lặp `g` từ `f`. |
 | `[x, n] = newton_raphson(f, a, b, tol)` | Phương pháp Newton (tiếp tuyến) trên `[a, b]`. |
-| `test_cac_phuong_phap.m` | Script chạy thử tất cả các hàm của nhóm với ví dụ có đáp án. |
 
 > Các hàm tìm nghiệm có thể trả thêm output (ví dụ bảng các lần lặp), nhưng **2 output đầu phải là `x, n`**.
 
-### Duy – Tab Nội suy + Tab Đạo hàm
+### Duy – Tab Nội suy
 
 | Hàm | Mô tả |
 |---|---|
 | `[P, fq, D, sN] = noisuy_newton(x, y, xq)` | `P`: hệ số đa thức (dùng được với `polyval`, bậc cao → thấp). `fq = P(xq)`. `D`: bảng tỷ sai phân, **hàng 1 là các hệ số c0, c1, …**. `sN`: chuỗi đa thức dạng Newton. |
 | `[P, fq] = noisuy_lagrange(x, y, xq)` | Như trên, theo Lagrange. |
 | `s = dathuc2str(P)` | Vector hệ số → chuỗi đa thức dễ đọc, ví dụ `'2x^2 - 3x + 1'`. |
-| `d = daoham_xapxi(fv, h, pp, bac)` | `fv = [f(x0-2h) f(x0-h) f(x0) f(x0+h) f(x0+2h)]` (điểm nào không có dữ liệu thì là `NaN`). `pp`: `'tien'`, `'lui'`, `'trungtam'`. `bac`: `1` = O(h), `2` = O(h^2). Trả về đạo hàm xấp xỉ tại x0. Thiếu điểm cần dùng thì `error(...)`. |
 
 ### Đạt – Tab Hồi quy
 
@@ -207,10 +227,11 @@ Quy ước chung: `x`, `y` là **vector hàng**; `f`, `g` là **function handle 
 
 Output: `a, b` là hệ số; `R2` là hệ số xác định; `f` là function handle của hàm hồi quy (vector hóa); `s` là chuỗi phương trình, ví dụ `'y = 0.05 + 1.99x'`.
 
-### Toàn – Tab Tích phân
+### Toàn – Tab Đạo hàm + Tab Tích phân
 
 | Hàm | Mô tả |
 |---|---|
+| `d = daoham_xapxi(fv, h, pp, bac)` | `fv = [f(x0-2h) f(x0-h) f(x0) f(x0+h) f(x0+2h)]` (điểm nào không có dữ liệu thì là `NaN`). `pp`: `'tien'`, `'lui'`, `'trungtam'`. `bac`: `1` = O(h), `2` = O(h^2). Trả về đạo hàm xấp xỉ tại x0. Thiếu điểm cần dùng thì `error(...)`. |
 | `I = tichphan_hinhthang(x, y)` | Hình thang trên các điểm `(x, y)`. |
 | `I = simpson13(x, y)` | Simpson 1/3. Số khoảng `N = numel(x) - 1` phải **chẵn**, sai thì `error(...)`. |
 | `I = simpson38(x, y)` | Simpson 3/8. `N` phải **chia hết cho 3**, sai thì `error(...)`. |
@@ -224,16 +245,19 @@ Output: `a, b` là hệ số; `R2` là hệ số xác định; `f` là function 
 ### Nguyên tắc
 
 1. **Chỉ Bằng commit file `UngDungPPT.mlapp`.** File `.mlapp` là file nhị phân, Git không merge được. Hai người cùng sửa thì sẽ mất code của một người.
-2. **Mỗi người làm trên branch riêng** (`duy`, `dat`, `toan`) và **chỉ sửa các file `.m` của mình** (mục 2).
-3. Hàm dùng chung (`chuoi2ham.m`, `chuoi2vec.m`) do Bằng viết. Cần sửa thì báo Bằng.
-4. Cần thêm, bớt, đổi tên component hoặc đổi callback: nhắn Bằng, không tự sửa rồi lưu đè `.mlapp`.
+2. **Mỗi người làm trên branch riêng** (`bang`, `duy`, `dat`, `toan`) và **chỉ sửa các file `.m` của mình** (mục 2).
+3. **Mỗi người TỰ commit và TỰ push bằng tài khoản GitHub của mình**, không gửi file qua Zalo nhờ người khác commit hộ. Báo cáo có 1 điểm cho việc dùng GitHub để cộng tác, và lịch sử commit, Pull Request của từng người là bằng chứng. Nên commit nhiều lần nhỏ (mỗi hàm xong là commit) thay vì một lần cuối.
+4. Hàm dùng chung (`chuoi2ham.m`, `chuoi2vec.m`) do Bằng viết. Cần sửa thì báo Bằng.
+5. Cần thêm, bớt, đổi tên component hoặc đổi callback: nhắn Bằng, không tự sửa rồi lưu đè `.mlapp`.
+
+> Bằng chưa viết xong `chuoi2ham.m` / `chuoi2vec.m` mà mình cần test trên app? Cứ test hàm của mình trực tiếp trong Command Window (mục 5.3), không cần chờ.
 
 ### 5.1. Lần đầu: lấy code về
 
 ```bash
 git clone https://github.com/phamcaobang0612/DoAnPhuongPhapTinh.git
 cd DoAnPhuongPhapTinh
-git checkout -b duy        # thay "duy" bằng branch của mình: dat / toan
+git checkout -b duy        # thay "duy" bằng branch của mình: bang / dat / toan
 ```
 
 ### 5.2. Mỗi lần làm việc
@@ -281,3 +305,48 @@ Bằng sẽ dán vào `.mlapp` chính và commit.
 1. Merge Pull Request của các thành viên vào `main` (chỉ gồm file `.m`, không xung đột).
 2. Nếu có file `callbacks/<Ten>_callbacks.m`: mở `.mlapp`, dán code vào callback tương ứng, chạy thử, lưu, rồi commit `.mlapp`.
 3. Nhắn cả nhóm `git pull origin main` để cập nhật.
+
+---
+
+## 6. Phân công báo cáo Word (30%)
+
+Mỗi người viết phần của mình vào một file Word riêng, đặt tên `BaoCao_<Ten>.docx`, rồi gửi Bằng ghép.
+File Word **không** commit lên GitHub; chỉ bản PDF cuối cùng được commit vào `docs/`.
+
+| TT | Mục báo cáo | Điểm | Người viết |
+|---|---|---|---|
+| 1 | Bìa, giới thiệu đề tài, danh sách thành viên (họ tên, MSSV) | 1.0 | Bằng |
+| 2 | Minh họa thuật toán cho từng phương pháp: ý tưởng, công thức, các bước (lưu đồ hoặc mã giả), điều kiện dùng | 2.5 | **Mỗi người viết phần phương pháp mình làm** |
+| 3 | Mô tả hoạt động của ứng dụng: từng tab gồm ô nhập nào, cách dùng, kết quả hiển thị ra sao | 1.5 | Bằng (ảnh giao diện ở `docs/images/`) |
+| 4 | Minh họa kết quả cho từng phương pháp: ảnh chụp app khi chạy + bảng test (đề bài, kết quả app, đáp án đúng, sai số) | 2.0 | **Mỗi người làm cho phương pháp của mình** (lấy số liệu từ file test) |
+| 5 | Hạn chế, trường hợp chưa giải quyết được, hướng khắc phục | 1.0 | **Mỗi người ghi 2–3 ý cho phần mình**, Bằng tổng hợp |
+| 6 | Dùng GitHub để cộng tác: link repo, ảnh chụp lịch sử commit, Pull Request, branch | 1.0 | Bằng |
+| 7 | Đánh giá nhóm: phân công, nội dung từng người làm, tự chấm điểm theo tiêu chí, % đóng góp (tổng 100%) | 1.0 | Cả nhóm thống nhất, Bằng ghi |
+
+**Phần mỗi người phải nộp cho Bằng** (cho từng phương pháp mình phụ trách):
+1. Thuật toán: công thức + các bước + lưu đồ hoặc mã giả.
+2. Ít nhất 1 ví dụ test có đáp án: ảnh chụp app khi chạy + kết quả file test.
+3. Hạn chế của phương pháp hoặc của code (ví dụ: chia đôi cần f(a)·f(b) < 0, Simpson 1/3 cần N chẵn, Newton có thể không hội tụ khi f'(x) ≈ 0…).
+4. Tóm tắt những gì mình đã làm (dùng cho mục 7).
+
+**Gợi ý ví dụ test có đáp án:**
+
+| Phương pháp | Ví dụ | Đáp án |
+|---|---|---|
+| Nghiệm | x³ − x − 2 = 0 trên [1, 2] | x ≈ 1.5213797 |
+| Nội suy | x = 1 2 3, y = 1 4 9, tính tại 2.5 | 6.25 |
+| Hồi quy tuyến tính | x = 1 2 3 4, y = 3 5 7 9 | y = 1 + 2x, R² = 1 |
+| Hồi quy mũ e | x = 0 1 2, y = 1 e e² | y = e^x |
+| Đạo hàm | f(x) = sin(x) tại x0 = 0 | 1 |
+| Tích phân | x² trên [0, 3] (dữ liệu mặc định của app) | 9 (Simpson cho đúng 9) |
+
+---
+
+## 7. Trước khi nộp bài (Bằng kiểm tra)
+
+- [ ] Đã merge đủ Pull Request của 4 người; trên `main` có đủ các file `.m` ở mục 2.
+- [ ] Mở app, chạy thử **đủ 25 tiêu chí** ở bảng mục 2 với dữ liệu mặc định, không có tab nào báo lỗi.
+- [ ] Chạy đủ 4 file test, kết quả khớp đáp án.
+- [ ] Đã điền MSSV vào tab Giới thiệu nhóm.
+- [ ] Xuất thêm bản `.m` để chạy trên MATLAB cũ: trong App Designer bấm **Save ▾ → Export to .m File**, lưu thành `UngDungPPT_exported.m`, rồi commit.
+- [ ] Nén thư mục nộp gồm: `UngDungPPT.mlapp`, `UngDungPPT_exported.m`, tất cả file `.m` và báo cáo PDF.
