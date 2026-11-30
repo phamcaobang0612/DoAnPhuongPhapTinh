@@ -5,7 +5,7 @@ if ~isnumeric(P) || isempty(P)
     error('Hệ số đa thức phải là vector số.');
 end
 P = P(:).';
-P(abs(P) < 1e-10 * max(1, max(abs(P)))) = 0;   % bo sai so lam tron
+P(abs(P) < 1e-10 * max(1, max(abs(P)))) = 0;  
 n = numel(P);
 s = '';
 for k = 1:n
@@ -27,7 +27,7 @@ for k = 1:n
     if isempty(s)
         if c < 0, s = ['-', term]; else, s = term; end
     else
-        if c < 0, s = [s, ' - ', term]; else, s = [s, ' + ', term]; end %#ok<AGROW>
+        if c < 0, s = [s, ' - ', term]; else, s = [s, ' + ', term]; end
     end
 end
 if isempty(s), s = '0'; end
