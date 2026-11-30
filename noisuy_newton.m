@@ -1,11 +1,9 @@
 function [P, fq, D, sN] = noisuy_newton(x, y, xq)
 %NOISUY_NEWTON Da thuc noi suy Newton (ty sai phan chia).
 %   [P, fq, D, sN] = noisuy_newton(x, y, xq)
-%
 %   Cong thuc: P(t) = c1 + c2(t-x1) + c3(t-x1)(t-x2) + ...
 %   ty sai phan: D(i,j) = (D(i+1,j-1) - D(i,j-1)) / (x(i+j-1) - x(i))
 %   Dieu kien: cac x khac nhau doi mot.
-%
 %   P  : he so da thuc (bac cao -> thap), dung voi polyval
 %   fq : gia tri P(xq)
 %   D  : bang ty sai phan, hang 1 la cac he so c1, c2, ...
@@ -50,7 +48,7 @@ fq = polyval(P, xq);
 sN = '';
 tich = '';
 for k = 1:n
-    if k > 1, tich = [tich, '*', thua_so(x(k-1))]; end %#ok<AGROW>
+    if k > 1, tich = [tich, '*', thua_so(x(k-1))]; end 
     ck = c(k);
     if abs(ck) < 1e-12, continue; end
     if k == 1
