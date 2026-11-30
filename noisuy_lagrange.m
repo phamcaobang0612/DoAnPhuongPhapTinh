@@ -1,11 +1,9 @@
 function [P, fq] = noisuy_lagrange(x, y, xq)
 %NOISUY_LAGRANGE Da thuc noi suy Lagrange.
 %   [P, fq] = noisuy_lagrange(x, y, xq)
-%
 %   Cong thuc: P(t) = sum_i y(i) * L_i(t),
 %   L_i(t) = prod_{j~=i} (t - x(j)) / (x(i) - x(j))
 %   Dieu kien: cac x khac nhau doi mot.
-%
 %   P  : he so da thuc (bac cao -> thap), dung voi polyval
 %   fq : gia tri P(xq)
 if ~isnumeric(x) || ~isnumeric(y) || ~isnumeric(xq) || isempty(x)
