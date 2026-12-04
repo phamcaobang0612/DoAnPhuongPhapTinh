@@ -5,7 +5,7 @@ function [P, fq] = noisuy_lagrange(x, y, xq)
 %   L_i(t) = prod_{j~=i} (t - x(j)) / (x(i) - x(j))
 %   Dieu kien: cac x khac nhau doi mot.
 %   P  : he so da thuc (bac cao -> thap), dung voi polyval
-%   fq : gia tri P(xq)
+%   fq : gia tri P(xq), xq co the la so hoac vector
 if ~isnumeric(x) || ~isnumeric(y) || ~isnumeric(xq) || isempty(x)
     error('Dữ liệu x, y và giá trị cần nội suy phải là số.');
 end
@@ -34,8 +34,16 @@ for i = 1:n
     end
     P = P + y(i) * L / mau;
 end
-fq = polyval(P, xq);
+fq = zeros(size(xq));
+for i = 1:n
+    Lq = ones(size(xq));
+    for j = [1:i-1, i+1:n]
+        Lq = Lq .* (xq - x(j)) / (x(i) - x(j));
+    end
+    fq = fq + y(i) * Lq;
 end
+end
+
 
 %[appendix]{"version":"1.0"}
 %---

@@ -5,7 +5,7 @@ function [P, fq, D, sN] = noisuy_newton(x, y, xq)
 %   ty sai phan: D(i,j) = (D(i+1,j-1) - D(i,j-1)) / (x(i+j-1) - x(i))
 %   Dieu kien: cac x khac nhau doi mot.
 %   P  : he so da thuc (bac cao -> thap), dung voi polyval
-%   fq : gia tri P(xq)
+%   fq : gia tri P(xq), xq co the la so hoac vector
 %   D  : bang ty sai phan, hang 1 la cac he so c1, c2, ...
 %   sN : chuoi da thuc dang Newton
 if ~isnumeric(x) || ~isnumeric(y) || ~isnumeric(xq) || isempty(x)
@@ -42,7 +42,11 @@ for k = n-1:-1:1
     P = conv(P, [1, -x(k)]);
     P(end) = P(end) + c(k);
 end
-fq = polyval(P, xq);
+% Tinh fq truc tiep tu dang Newton (long nhau), khong qua he so khai trien P
+fq = c(n) * ones(size(xq));
+for k = n-1:-1:1
+    fq = fq .* (xq - x(k)) + c(k);
+end
 
 % Chuoi da thuc dang Newton
 sN = '';
@@ -72,11 +76,12 @@ function s = thua_so(xi)
 if xi == 0
     s = 'x';
 elseif xi > 0
-    s = sprintf('(x - %.4g)', xi);
+    s = sprintf('(x - %.10g)', xi);
 else
-    s = sprintf('(x + %.4g)', -xi);
+    s = sprintf('(x + %.10g)', -xi);
 end
 end
+
 
 %[appendix]{"version":"1.0"}
 %---
