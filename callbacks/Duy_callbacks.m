@@ -1,4 +1,5 @@
-        function NoiSuy_TinhButtonPushed(app, event)
+function NoiSuy_TinhButtonPushed(app, event)
+            app.NoiSuy_GiaTriEdit.ValueDisplayFormat = '%.10g';
             try
                 x = chuoi2vec(app.NoiSuy_XEdit.Value);  y = chuoi2vec(app.NoiSuy_YEdit.Value);
                 if numel(x) ~= numel(y) || numel(x) < 2
