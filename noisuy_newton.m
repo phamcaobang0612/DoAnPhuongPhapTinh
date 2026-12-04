@@ -42,7 +42,7 @@ for k = n-1:-1:1
     P = conv(P, [1, -x(k)]);
     P(end) = P(end) + c(k);
 end
-% Tinh fq truc tiep tu dang Newton (long nhau), khong qua he so khai trien P
+% Tinh fq truc tiep tu dang Newton (long nhau)
 fq = c(n) * ones(size(xq));
 for k = n-1:-1:1
     fq = fq .* (xq - x(k)) + c(k);
